@@ -1,0 +1,188 @@
+/* ==========================================================
+   TREAD site styles (everything except the hero, which has
+   its own TreadHero.css that also loads the Archivo + Oswald fonts)
+   Palette: paper #d9d0bc | card #e6dfcd | red #c93a18
+            dark red #a42d12 | ink #2b1d17
+   ========================================================== */
+
+   a { color: inherit; }
+
+   .layout {
+     min-height: 100svh;
+     display: flex;
+     flex-direction: column;
+   }
+
+   .layout > main,
+   .layout > .page,
+   .layout > .tread-hero {
+     flex: 1 0 auto;
+   }
+
+   /* ---------- Page shell ---------- */
+   .page {
+     background: #d9d0bc;
+     min-height: 60vh;
+   }
+   
+   .section {
+     padding: clamp(40px, 7vw, 96px) clamp(16px, 4vw, 56px);
+   }
+   
+   /* Big wide headings, same face as the hero wordmark */
+   .section__title {
+     margin: 0 0 1.5rem;
+     font-family: "Archivo", "Arial Black", Impact, sans-serif;
+     font-stretch: 125%;
+     font-weight: 900;
+     font-size: clamp(2rem, 6vw, 4.5rem);
+     letter-spacing: -0.03em;
+     line-height: 1;
+     color: #c93a18;
+   }
+   
+   /* ---------- Buttons ---------- */
+   .btn {
+     display: inline-block;
+     margin-top: 2rem;
+     padding: 0.8rem 1.6rem;
+     border: 0;
+     background: #a42d12;
+     color: #d9d0bc;
+     font: 500 0.95rem "Oswald", sans-serif;
+     text-decoration: none;
+     cursor: pointer;
+   }
+   .btn:hover { background: #2b1d17; }
+   .page a:focus-visible,
+   .page button:focus-visible,
+   .footer a:focus-visible,
+   .site-header a:focus-visible { outline: 2px solid #2b1d17; outline-offset: 3px; }
+   
+   /* ---------- Header (all pages except home) ---------- */
+   .site-header {
+     display: flex;
+     justify-content: space-between;
+     align-items: center;
+     flex-wrap: wrap;
+     gap: 0.75rem 2rem;
+     padding: 1rem clamp(16px, 4vw, 56px);
+     background: #d9d0bc;
+     border-bottom: 1px solid #b8ad96;
+   }
+   .site-header__logo {
+     font-family: "Archivo", "Arial Black", Impact, sans-serif;
+     font-stretch: 125%;
+     font-weight: 900;
+     font-size: 1.6rem;
+     letter-spacing: -0.04em;
+     color: #c93a18;
+     text-decoration: none;
+   }
+   .site-nav { display: flex; gap: 1.5rem; font-size: 0.9rem; }
+   .site-nav a { color: #a42d12; text-decoration: none; }
+   .site-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+   
+   /* ---------- Shop filter (gender) ---------- */
+   .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin-bottom: 2rem; }
+   .filters__btn {
+     padding: 0.5rem 1.3rem;
+     border: 1px solid #2b1d17;
+     background: transparent;
+     color: #2b1d17;
+     font: 400 0.9rem "Oswald", sans-serif;
+     cursor: pointer;
+   }
+   .filters__btn:hover { background: #e6dfcd; }
+   .filters__btn[aria-pressed="true"] { background: #2b1d17; color: #d9d0bc; }
+   .filters__count { margin-left: auto; font-size: 0.85rem; color: #a42d12; }
+   
+   /* ---------- Product grid + cards ---------- */
+   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.5rem; }
+   .product__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+   .product__media img {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+     object-position: 50% 40%;
+     mix-blend-mode: multiply; /* lets the colourway show through the photo */
+     transition: transform 0.5s ease;
+   }
+   .product:hover .product__media img { transform: scale(1.05); }
+   .product__tag {
+     position: absolute;
+     top: 0.7rem;
+     left: 0.7rem;
+     padding: 0.15rem 0.6rem;
+     background: #2b1d17;
+     color: #d9d0bc;
+     font-size: 0.7rem;
+   }
+   /* Colourways */
+   .product__media--sand  { background: #e6dcc6; }
+   .product__media--clay  { background: #e0b9a6; }
+   .product__media--sage  { background: #c9d1b8; }
+   .product__media--blush { background: #ecd0cc; }
+   .product__media--stone { background: #cfcdc8; }
+   .product__media--sky   { background: #c3d3dc; }
+   
+   .product__info { display: grid; grid-template-columns: 1fr auto; gap: 0.1rem 1rem; padding-top: 0.7rem; }
+   .product__info h3 { margin: 0; font-size: 1.05rem; font-weight: 500; }
+   .product__info p { margin: 0; font-size: 0.8rem; color: #a42d12; }
+   .product__price { grid-row: 1; grid-column: 2; font-size: 1.05rem; }
+   
+   /* ---------- Reviews ---------- */
+   .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+   .review { margin: 0; padding: 1.5rem; background: #e6dfcd; }
+   .review__stars { color: #a42d12; letter-spacing: 0.15em; }
+   .review blockquote { margin: 0.8rem 0 1rem; font-size: 0.95rem; line-height: 1.5; }
+   .review figcaption { font-size: 0.8rem; color: #a42d12; }
+   
+   /* ---------- About ---------- */
+   .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: center; }
+   .about p { line-height: 1.6; max-width: 52ch; }
+   .about__lead { font-size: 1.25rem; }
+   .about__img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 38%; }
+   .values { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; padding-top: 0; }
+   .values h3 { margin: 0 0 0.4rem; color: #c93a18; }
+   .values p { margin: 0; line-height: 1.5; }
+   
+   /* ---------- Contact ---------- */
+   .contact { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+   .contact p { line-height: 1.6; max-width: 46ch; }
+   .contact__info { padding: 0; list-style: none; line-height: 2; color: #a42d12; }
+   .contact__thanks { padding: 1.5rem; background: #e6dfcd; align-self: start; }
+   .form { display: grid; gap: 1.1rem; }
+   .form label { display: grid; gap: 0.35rem; font-size: 0.85rem; }
+   .form input, .form select, .form textarea {
+     padding: 0.7rem 0.8rem;
+     border: 1px solid #2b1d17;
+     background: #e6dfcd;
+     color: #2b1d17;
+     font: 400 1rem "Oswald", sans-serif;
+   }
+   .form .btn { justify-self: start; margin-top: 0.5rem; }
+   
+   /* ---------- Footer ---------- */
+   .footer { padding: 3rem clamp(16px, 4vw, 56px) 1.5rem; background: #2b1d17; color: #d9d0bc; overflow: hidden; }
+   .footer__word {
+     margin: 0 0 2rem;
+     font-family: "Archivo", "Arial Black", Impact, sans-serif;
+     font-stretch: 125%;
+     font-weight: 900;
+     font-size: clamp(4rem, 22vw, 18rem);
+     line-height: 0.8;
+     letter-spacing: -0.04em;
+     color: #e2431f;
+   }
+   .footer__cols { display: flex; flex-wrap: wrap; gap: 2rem 4rem; }
+   .footer h4 { margin: 0 0 0.6rem; font-weight: 500; color: #e2431f; }
+   .footer__cols a { display: block; padding: 0.15rem 0; font-size: 0.9rem; text-decoration: none; }
+   .footer__cols a:hover { text-decoration: underline; }
+   .footer__legal { margin: 2.5rem 0 0; font-size: 0.75rem; opacity: 0.7; }
+   
+   /* ---------- Small screens ---------- */
+   @media (max-width: 760px) {
+     .about, .contact { grid-template-columns: 1fr; gap: 2rem; }
+     .site-nav { gap: 1rem; font-size: 0.8rem; }
+   }
